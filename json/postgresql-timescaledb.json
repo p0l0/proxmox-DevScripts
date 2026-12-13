@@ -1,0 +1,64 @@
+{
+  "name": "PostgreSQL-TimescaleDB",
+  "slug": "postgresql-timescaledb",
+  "categories": [8],
+  "date_created": "2026-12-13",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 5432,
+  "documentation": "https://docs.tigerdata.com/",
+  "website": "https://www.tigerdata.com/timescaledb",
+  "repository": "https://github.com/timescale/timescaledb",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://www.tigerdata.com/docs/_astro/logo-dark.CremKM5l.svg",
+  "description": "PostgreSQL with the TimescaleDB extension, which adds hypertables, automatic partitioning, native compression and continuous aggregates for time-series and event data while keeping full SQL.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/postgresql-timescaledb.sh",
+      "config_path": "/etc/postgresql/17/main/postgresql.conf",
+      "resources": {
+        "cpu": 2,
+        "ram": 2048,
+        "hdd": 8,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": null,
+    "password": null
+  },
+  "app_vars": [
+    {
+      "name": "var_postgresql_version",
+      "label": "PostgreSQL Version",
+      "type": "select",
+      "options": ["15", "16", "17", "18"],
+      "default": "17"
+    },
+    {
+      "name": "var_postgresql_adminer",
+      "label": "Install Adminer",
+      "type": "boolean",
+      "default": "no"
+    }
+  ],
+  "notes": [
+    {
+      "text": "Set a password first: sudo -u postgres psql -c \"ALTER USER postgres WITH PASSWORD 'yourpassword';\"",
+      "type": "warning"
+    },
+    {
+      "text": "Enable TimescaleDB in each database with: CREATE EXTENSION IF NOT EXISTS timescaledb;",
+      "type": "info"
+    },
+    {
+      "text": "Settings are tuned to the RAM at install time. After resizing the container, run timescaledb-tune --yes and restart PostgreSQL.",
+      "type": "info"
+    }
+  ]
+}
