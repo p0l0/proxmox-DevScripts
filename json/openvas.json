@@ -1,0 +1,49 @@
+{
+  "name": "OpenVAS",
+  "slug": "openvas",
+  "categories": [6],
+  "date_created": "2026-12-14",
+  "type": "ct",
+  "updateable": true,
+  "privileged": false,
+  "interface_port": 443,
+  "documentation": "https://greenbone.github.io/docs/latest/",
+  "website": "https://www.openvas.org/",
+  "repository": "https://github.com/greenbone/openvas-scanner",
+  "architectures": ["amd64"],
+  "platforms": ["pve"],
+  "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/openvas.webp",
+  "description": "OpenVAS (Greenbone Community Edition) is a full-featured vulnerability scanner. It runs authenticated and unauthenticated tests against hosts and networks using a daily updated feed of vulnerability tests, and is managed through the Greenbone Security Assistant web interface.",
+  "install_methods": [
+    {
+      "type": "default",
+      "script": "ct/openvas.sh",
+      "config_path": "/opt/openvas/.env",
+      "resources": {
+        "cpu": 4,
+        "ram": 8192,
+        "hdd": 60,
+        "os": "Debian",
+        "version": "13"
+      }
+    }
+  ],
+  "default_credentials": {
+    "username": "admin",
+    "password": null
+  },
+  "notes": [
+    {
+      "text": "The admin password is in /opt/openvas/.env. The web UI uses a self-signed certificate; accept it in your browser.",
+      "type": "info"
+    },
+    {
+      "text": "After the first start, loading the feed data takes 30 minutes to several hours. Scans give complete results only after that.",
+      "type": "warning"
+    },
+    {
+      "text": "If the container IP changes, update NGINX_HOST in /opt/openvas/.env and run: cd /opt/openvas && docker compose up -d",
+      "type": "info"
+    }
+  ]
+}
